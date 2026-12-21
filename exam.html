@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СТОшка</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 30px 20px;
+        }
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-size: 40px;
+            color: #f59e0b;
+            margin-bottom: 10px;
+        }
+        .cta-btn {
+            display: inline-block;
+            background-color: #5900ff;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 14px 28px;
+            border-radius: 100px;
+            margin-top: 15px;
+        }
+        .grid {
+            display: flex;
+            gap: 16px;
+            margin-top: 30px;
+        }
+        .box {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            flex: 1;
+        }
+        .price {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+                @media (max-width: 768px) {
+            h1 {
+                font-size: 28px;
+            }
+            .grid {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <h1>СТОшка</h1>
+        <p>Швидкий ремонт легкових авто у вашому районі.</p>
+        <a href="tel:+380671871607" class="cta-btn">Подзвонити: +380 67 187 16 07</a>
+
+        <div class="grid">
+            <div class="box">
+                <h3>Заміна масла</h3>
+                <p>Масло, фільтр і швидкий огляд авто.</p>
+                <p class="price">від 999 грн</p>
+            </div>
+            <div class="box">
+                <h3>Ремонт ходової</h3>
+                <p>Заміна колодок, стійок та сайлентблоків.</p>
+                <p class="price">від 699 грн</p>
+            </div>
+            <div class="box">
+                <h3>Автоелектрик</h3>
+                <p>Комп'ютерна діагностика та пошук несправностей.</p>
+                <p class="price">від 799 грн</p>
+            </div>
+            <div class="box">
+                <h3>Шиномонтаж</h3>
+                <p>Заміна шин.</p>
+                <p class="price">від 4990 грн(залежно від авто)</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

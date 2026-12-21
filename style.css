@@ -1,0 +1,57 @@
+body {
+    background-color: #111827; /* темний фон */
+    color: #ff0000;            /* білий текст */
+    font-family: Arial, sans-serif; /* чистий сучасний шрифт */
+}
+
+h1 {
+    font-size: 36px;
+    color: #ff0000db; /* помаранчевий акцент */
+}
+
+a {
+    color: #6c0e11; /* колір посилання */
+}
+
+.btn {
+    background-color: #ffffff; /* колір кнопки */
+    color: #00ff44;            /* темний текст на кнопці */
+    font-size: 18px;
+    padding: 12px 24px;        /* робить кнопку більшою */
+    border: none;              /* прибирає стару сіру рамку */
+    border-radius: 8px;        /* закруглені кути */
+    cursor: pointer;           /* "ручка" при наведенні мишкою */
+}.container {
+    max-width: 900px;
+    margin: 40px auto; /* відступ зверху/знизу 40px і вирівнювання по центру */
+    padding: 0 20px;
+}
+
+.services {
+    display: flex; /* ставить усі картки в один ряд */
+    gap: 20px;     /* відстань між картками */
+}
+
+.card {
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 10px;        /* повітря всередині картки */
+    border-radius: 12px;
+    flex: 1;              /* робить усі 3 картки однакової ширини */
+}
+
+.price {
+    color: #f59e0b;
+    font-weight: bold;
+}img {
+    max-width: 100%; /* картинка ніколи не вилізе за межі екрана */
+    height: auto;
+}
+
+@media (max-width: 768px) {
+    .services {
+        flex-direction: column; /* перевертає картки з ряду в стовпчик */
+    }
+    h1 {
+        font-size: 26px;
+    }}
