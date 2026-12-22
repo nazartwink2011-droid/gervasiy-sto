@@ -1,0 +1,241 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+.header {
+    background-color: rgba(11, 15, 25, 0.92);
+    border-bottom: 1px solid #1e293b;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+}
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+}
+
+.logo span {
+    color: #f97316;
+}
+
+.nav {
+    display: flex;
+    gap: 28px;
+}
+
+.nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: #f97316;
+}
+
+.header-phone {
+    color: #f97316;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Перший екран */
+.hero {
+    padding: 80px 0 70px;
+    background: radial-gradient(circle at top right, rgba(249, 115, 22, 0.14), transparent 55%);
+    border-bottom: 1px solid #1e293b;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+    border: 1px solid rgba(249, 115, 22, 0.35);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    line-height: 1.15;
+    max-width: 720px;
+    margin-bottom: 18px;
+}
+
+.hero-sub {
+    color: #94a3b8;
+    font-size: 18px;
+    max-width: 620px;
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #f97316;
+    color: #0b0f19;
+}
+
+.btn-primary:hover {
+    background-color: #fb923c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid #334155;
+    color: #f1f5f9;
+    background-color: #151c2c;
+}
+
+.btn-outline:hover {
+    border-color: #f97316;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.stat strong {
+    display: block;
+    font-size: 24px;
+    color: #f97316;
+}
+
+.stat span {
+    font-size: 14px;
+    color: #94a3b8;
+}
+
+/* Секції та послуги */
+.section {
+    padding: 70px 0;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 8px;
+}
+
+.section-sub {
+    color: #94a3b8;
+    margin-bottom: 36px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки однакової ширини */
+    gap: 20px;
+}
+
+.service-card {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.service-card:hover {
+    border-color: #f97316;
+    transform: translateY(-3px);
+}
+
+.service-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.service-card p {
+    color: #94a3b8;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.price {
+    color: #f97316;
+    font-weight: 700;
+    font-size: 17px;
+}
+
+/* Мобільна адаптація */
+@media (max-width: 900px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшеті */
+    }
+}
+
+@media (max-width: 640px) {
+    .nav {
+        display: none; /* ховаємо меню на маленькому екрані (додамо бургер на Дні 13) */
+    }
+    .hero {
+        padding: 50px 0;
+    }
+    .hero h1 {
+        font-size: 30px;
+    }
+    .services-grid {
+        grid-template-columns: 1fr; /* 1 колонка на телефоні */
+    }
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
