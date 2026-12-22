@@ -13,6 +13,7 @@ body {
     color: #f1f5f9;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     line-height: 1.6;
+    overflow-x: hidden;
 }
 
 .container {
@@ -23,7 +24,7 @@ body {
 
 /* Шапка */
 .header {
-    background-color: rgba(11, 15, 25, 0.92);
+    background-color: rgba(11, 15, 25, 0.94);
     border-bottom: 1px solid #1e293b;
     position: sticky;
     top: 0;
@@ -36,6 +37,7 @@ body {
     align-items: center;
     justify-content: space-between;
     height: 70px;
+    gap: 12px;
 }
 
 .logo {
@@ -44,6 +46,7 @@ body {
     color: #ffffff;
     text-decoration: none;
     letter-spacing: 0.5px;
+    white-space: nowrap;
 }
 
 .logo span {
@@ -71,6 +74,7 @@ body {
     font-weight: 700;
     text-decoration: none;
     font-size: 16px;
+    white-space: nowrap;
 }
 
 /* Перший екран */
@@ -165,6 +169,12 @@ body {
     padding: 70px 0;
 }
 
+.section-alt {
+    background-color: #0e1422;
+    border-top: 1px solid #1e293b;
+    border-bottom: 1px solid #1e293b;
+}
+
 .section-title {
     font-size: 34px;
     margin-bottom: 8px;
@@ -177,7 +187,7 @@ body {
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr); /* 3 колонки однакової ширини */
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
@@ -214,28 +224,535 @@ body {
     font-size: 17px;
 }
 
-/* Мобільна адаптація */
-@media (max-width: 900px) {
+/* Чому ми */
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    padding: 26px;
+}
+
+.why-num {
+    color: #f97316;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.why-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.why-card p {
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+/* Прайс-лист */
+.price-box {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    border-bottom: 1px solid #232f46;
+}
+
+.price-row:last-child {
+    border-bottom: none;
+}
+
+.price-row span {
+    color: #e2e8f0;
+    font-size: 16px;
+}
+
+.price-row strong {
+    color: #f97316;
+    font-size: 17px;
+    white-space: nowrap;
+}
+
+/* Відгуки */
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.review-card {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.stars {
+    color: #f97316;
+    font-size: 18px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.review-card p {
+    color: #cbd5e1;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.review-author {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Контакти і Карта */
+.contacts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 28px;
+    align-items: stretch;
+}
+
+.contacts-info,
+.map-wrap {
+    min-width: 0;
+}
+
+.contacts-info {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.contact-item {
+    margin-bottom: 18px;
+}
+
+.contact-label {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 2px;
+}
+
+.contact-phone {
+    color: #f97316;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.contact-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.contact-buttons .btn {
+    text-align: center;
+}
+
+.map-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #232f46;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+}
+
+.map-wrap iframe {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 440px;
+    border: 0;
+    display: block;
+}
+
+/* Підвал */
+.footer {
+    border-top: 1px solid #1e293b;
+    padding: 24px 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.footer-inner {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Планшети */
+@media (max-width: 960px) {
+    .nav {
+        display: none;
+    }
+
     .services-grid {
-        grid-template-columns: repeat(2, 1fr); /* 2 колонки на планшеті */
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contacts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .map-wrap,
+    .map-wrap iframe {
+        height: 360px;
+        min-height: 360px;
     }
 }
 
-@media (max-width: 640px) {
-    .nav {
-        display: none; /* ховаємо меню на маленькому екрані (додамо бургер на Дні 13) */
+/* Телефони */
+@media (max-width: 768px) {
+    .container {
+        padding: 0 16px;
     }
+
+    .header-inner {
+        height: 60px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .header-phone {
+        font-size: 14px;
+        background-color: rgba(249, 115, 22, 0.14);
+        padding: 6px 10px;
+        border-radius: 8px;
+    }
+
     .hero {
-        padding: 50px 0;
+        padding: 40px 0 36px;
     }
+
+    .badge {
+        font-size: 12px;
+        padding: 5px 12px;
+        margin-bottom: 16px;
+    }
+
     .hero h1 {
-        font-size: 30px;
+        font-size: 28px;
+        line-height: 1.2;
+        margin-bottom: 14px;
     }
-    .services-grid {
-        grid-template-columns: 1fr; /* 1 колонка на телефоні */
+
+    .hero-sub {
+        font-size: 15px;
+        margin-bottom: 24px;
     }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+
     .btn {
         width: 100%;
         text-align: center;
+        padding: 14px 20px;
     }
+
+    .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        background-color: #151c2c;
+        border: 1px solid #232f46;
+        border-radius: 12px;
+        padding: 14px 10px;
+        text-align: center;
+    }
+
+    .stat strong {
+        font-size: 17px;
+    }
+
+    .stat span {
+        font-size: 12px;
+        line-height: 1.3;
+        display: block;
+    }
+
+    .section {
+        padding: 46px 0;
+    }
+
+    .section-title {
+        font-size: 26px;
+    }
+
+    .section-sub {
+        font-size: 15px;
+        margin-bottom: 24px;
+    }
+
+    .services-grid,
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .service-card,
+    .why-card,
+    .review-card,
+    .contacts-info {
+        padding: 20px;
+    }
+
+    .price-row {
+        padding: 14px 16px;
+    }
+
+    .price-row span {
+        font-size: 14px;
+    }
+
+    .price-row strong {
+        font-size: 15px;
+    }
+
+    .contact-phone {
+        font-size: 21px;
+    }
+
+    .map-wrap,
+    .map-wrap iframe {
+        height: 320px;
+        min-height: 320px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}/* === ДЕНЬ 13: Бургер-меню, FAQ та Модальне вікно === */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.burger {
+    display: none;
+    background-color: #151c2c;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    width: 38px;
+    height: 38px;
+    font-size: 19px;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-primary {
+    border: none;
+}
+
+@media (max-width: 960px) {
+    .burger {
+        display: inline-flex;
+    }
+
+    .nav.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #0e1422;
+        border-bottom: 1px solid #232f46;
+        padding: 18px 20px;
+        gap: 16px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* FAQ акордеон */
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.faq-item {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #f1f5f9;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: inherit;
+    padding: 20px 24px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+}
+
+.faq-icon {
+    color: #f97316;
+    font-size: 22px;
+    font-weight: 700;
+    transition: transform 0.2s;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    display: none;
+    padding: 0 24px 20px;
+    color: #94a3b8;
+    font-size: 15px;
+}
+
+.faq-item.active .faq-answer {
+    display: block;
+}
+
+/* Модальне вікно запису */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(5, 8, 15, 0.82);
+    backdrop-filter: blur(4px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.modal-overlay.open {
+    display: flex;
+}
+
+.modal-box {
+    background-color: #151c2c;
+    border: 1px solid #232f46;
+    border-radius: 16px;
+    padding: 28px;
+    width: 100%;
+    max-width: 440px;
+    position: relative;
+}
+
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.modal-box h3 {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.modal-sub {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background-color: #0b0f19;
+    color: #f1f5f9;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #f97316;
+}
+
+.modal-box .btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 6px;
+}
+
+.form-success {
+    display: none;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 10px;
+    background-color: rgba(34, 197, 94, 0.15);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #4ade80;
+    font-size: 14px;
+    text-align: center;
+}.service-card svg {
+    color: #f97316;
+    margin-bottom: 12px;
 }
