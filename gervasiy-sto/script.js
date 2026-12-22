@@ -9,7 +9,6 @@ burgerBtn.addEventListener("click", () => {
     burgerBtn.textContent = navMenu.classList.contains("open") ? "✕" : "☰";
 });
 
-// Закриваємо меню після кліку на будь-який пункт
 navMenu.querySelectorAll("a").forEach((link) => {
     link.addEventListener("click", () => {
         navMenu.classList.remove("open");
@@ -17,7 +16,7 @@ navMenu.querySelectorAll("a").forEach((link) => {
     });
 });
 
-// 2. Модальне вікно «Записатися на СТО»
+// 2. Модальне вікно «Записатися на СТО» + відправка в Telegram
 const modal = document.getElementById("bookingModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const bookingForm = document.getElementById("bookingForm");
@@ -34,24 +33,51 @@ closeModalBtn.addEventListener("click", () => {
     modal.classList.remove("open");
 });
 
-// Закриття кліком на темний фон поза вікном
 modal.addEventListener("click", (event) => {
     if (event.target === modal) {
         modal.classList.remove("open");
     }
 });
 
-// Обробка відправки форми (на Дні 16 підключимо сюди Telegram)
-bookingForm.addEventListener("submit", (event) => {
-    event.preventDefault(); // щоб сторінка не перезавантажувалась
-    formSuccess.style.display = "block";
-    bookingForm.reset();
+bookingForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const submitBtn = bookingForm.querySelector('button[type="submit"]');
+    const name = document.getElementById("clientName").value;
+    const phone = document.getElementById("clientPhone").value;
+    const car = document.getElementById("clientCar").value;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Відправляємо...";
+    formSuccess.style.display = "none";
+
+    try {
+        const res = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, phone, car })
+        });
+        const data = await res.json();
+
+        if (data.ok) {
+            formSuccess.textContent = "✅ Дякуємо! Заявку відправлено майстру в Telegram.";
+            formSuccess.style.display = "block";
+            bookingForm.reset();
+        } else {
+            alert("Помилка: " + (data.error || "Не вдалося відправити"));
+        }
+    } catch (err) {
+        alert("Помилка з'єднання. Перевірте на живому сайті Vercel.");
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Відправити заявку";
+    }
 });
 
-// 3. FAQ-акордеон (Часті питання)
+// 3. FAQ-акордеон
 document.querySelectorAll(".faq-question").forEach((questionBtn) => {
     questionBtn.addEventListener("click", () => {
         const item = questionBtn.parentElement;
         item.classList.toggle("active");
     });
-});
+});});
