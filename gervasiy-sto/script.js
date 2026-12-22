@@ -1,6 +1,5 @@
-console.log("Gervasiy STO: скрипти успішно завантажено ✅");
+console.log("Gervasiy STO: скрипти успішно завантажено");
 
-// 1. Мобільне бургер-меню
 const burgerBtn = document.getElementById("burgerBtn");
 const navMenu = document.getElementById("navMenu");
 
@@ -16,7 +15,6 @@ navMenu.querySelectorAll("a").forEach((link) => {
     });
 });
 
-// 2. Модальне вікно «Записатися на СТО» + відправка в Telegram
 const modal = document.getElementById("bookingModal");
 const closeModalBtn = document.getElementById("closeModalBtn");
 const bookingForm = document.getElementById("bookingForm");
@@ -60,7 +58,7 @@ bookingForm.addEventListener("submit", async (event) => {
         const data = await res.json();
 
         if (data.ok) {
-            formSuccess.textContent = "✅ Дякуємо! Заявку відправлено майстру в Telegram.";
+            formSuccess.textContent = "Дякуємо! Заявку відправлено майстру в Telegram.";
             formSuccess.style.display = "block";
             bookingForm.reset();
         } else {
@@ -74,10 +72,9 @@ bookingForm.addEventListener("submit", async (event) => {
     }
 });
 
-// 3. FAQ-акордеон
 document.querySelectorAll(".faq-question").forEach((questionBtn) => {
     questionBtn.addEventListener("click", () => {
         const item = questionBtn.parentElement;
         item.classList.toggle("active");
     });
-});});
+});
