@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KolesoPro — Шиномонтаж та ремонт дисків у м. Кодима</title>
+    <meta name="description" content="Швидкий шиномонтаж без черг у м. Кодима: сезонна перевзувка R13–R21, балансування, рихтування дисків та ремонт проколів. Онлайн-калькулятор ціни.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="KolesoPro — Шиномонтаж без черг у м. Кодима">
+    <meta property="og:description" content="Розрахуйте вартість перевзувки онлайн за 5 секунд та запишіться на зручний час.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-inner">
+            <a href="#" class="logo">Koleso<span>Pro</span></a>
+            <nav class="nav" id="navMenu">
+                <a href="#calc">Калькулятор</a>
+                <a href="#services">Послуги</a>
+                <a href="#why">Переваги</a>
+                <a href="#contacts">Контакти</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+380671871607" class="header-phone">+380 67 187 16 07</a>
+                <button type="button" class="burger" id="burgerBtn" aria-label="Меню">☰</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="badge">⚡ Запис на точний час без черг • м. Кодима</span>
+            <h1>Професійний шиномонтаж та ремонт дисків за 25 хвилин</h1>
+            <p class="hero-sub">
+                Сучасні балансувальні стенди, дбайлива робота з легкосплавними дисками та гарантія на відсутність вібрації на кермі.
+            </p>
+            <div class="hero-buttons">
+                <a href="#calc" class="btn btn-primary">Розрахувати вартість</a>
+                <button type="button" class="btn btn-outline" data-open-modal>Записатися онлайн</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Живий калькулятор шиномонтажу -->
+    <section id="calc" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Калькулятор перевзувки (4 колеса)</h2>
+            <p class="section-sub">У вартість входить: зняття, демонтаж, монтаж, балансування та встановлення</p>
+
+            <div class="calc-card">
+                <div class="calc-controls">
+                    <div class="calc-block">
+                        <span class="calc-label">1. Оберіть тип автомобіля:</span>
+                        <div class="calc-options" id="vehicleOptions">
+                            <button type="button" class="opt-btn active" data-vehicle="sedan">🚗 Легкове авто</button>
+                            <button type="button" class="opt-btn" data-vehicle="suv">🚙 Кросовер / Бус</button>
+                        </div>
+                    </div>
+
+                    <div class="calc-block">
+                        <span class="calc-label">2. Діаметр ваших дисків:</span>
+                        <div class="calc-options radius-grid" id="radiusOptions">
+                            <button type="button" class="opt-btn" data-radius="R13–R14">R13–R14</button>
+                            <button type="button" class="opt-btn active" data-radius="R15–R16">R15–R16</button>
+                            <button type="button" class="opt-btn" data-radius="R17–R18">R17–R18</button>
+                            <button type="button" class="opt-btn" data-radius="R19–R21">R19–R21</button>
+                        </div>
+                    </div>
+
+                    <label class="storage-check">
+                        <input type="checkbox" id="storageCheckbox">
+                        <span>Додати сезонне зберігання комплекту шин (+600 грн)</span>
+                    </label>
+                </div>
+
+                <div class="calc-result">
+                    <span class="result-label">Орієнтовна вартість комплексу:</span>
+                    <div class="result-price" id="totalPrice">800 грн</div>
+                    <p class="result-note" id="calcSummaryText">Легкове авто • R15–R16 • 4 колеса під ключ</p>
+                    <button type="button" class="btn btn-primary" id="bookCalcBtn">Записатися за цією ціною</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Послуги -->
+    <section id="services" class="section">
+        <div class="container">
+            <h2 class="section-title">Усі послуги шиномонтажу</h2>
+            <p class="section-sub">Працюємо з будь-якими типами шин, включно з низьким профілем та RunFlat</p>
+
+            <div class="services-grid">
+                <div class="card">
+                    <h3>Сезонна заміна шин</h3>
+                    <p>Повний комплекс перевзувки 4 коліс із чисткою посадкових місць та перевіркою вентилів.</p>
+                    <span class="price">від 700 грн</span>
+                </div>
+                <div class="card">
+                    <h3>Точне балансування</h3>
+                    <p>Усуваємо биття в кермо на швидкості. Використовуємо якісні набивні та клейкі тягарці.</p>
+                    <span class="price">від 300 грн</span>
+                </div>
+                <div class="card">
+                    <h3>Рихтування та прокатка дисків</h3>
+                    <p>Відновлюємо геометрію сталевих і легкосплавних дисків після ям без пошкодження фарби.</p>
+                    <span class="price">від 400 грн</span>
+                </div>
+                <div class="card">
+                    <h3>Ремонт проколів і порізів</h3>
+                    <p>Надійні латки, грибки та гаряча вулканізація бокових порізів і гриж із гарантією.</p>
+                    <span class="price">від 200 грн</span>
+                </div>
+                <div class="card">
+                    <h3>Герметизація бортів</h3>
+                    <p>Усунення повільного спускання колеса через корозію обода диска або старий вентиль.</p>
+                    <span class="price">від 150 грн</span>
+                </div>
+                <div class="card">
+                    <h3>Сезонне зберігання шин</h3>
+                    <p>Зберігаємо ваш комплект у сухому приміщенні за правилами — не треба носити шини в квартиру.</p>
+                    <span class="price">600 грн / сезон</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Переваги -->
+    <section id="why" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Чому записуються до KolesoPro</h2>
+            <p class="section-sub">Цінуємо ваш час і стан ваших дисків</p>
+
+            <div class="why-grid">
+                <div class="card">
+                    <h3>⏱️ Точно за записом</h3>
+                    <p>Приїжджаєте на свій час — бокс вільний. У сезон перевзувки ви не стоїте 3 години в живій черзі.</p>
+                </div>
+                <div class="card">
+                    <h3>🔧 Динамометричний ключ</h3>
+                    <p>Докручуємо колісні болти строго за заводським зусиллям, а не «до упору пневмопістолетом».</p>
+                </div>
+                <div class="card">
+                    <h3>🛡️ Без подряпин на дисках</h3>
+                    <p>Пластикові захисні накладки на лапах верстата бережуть ваші литі диски від сколів.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакти -->
+    <section id="contacts" class="section">
+        <div class="container">
+            <h2 class="section-title">Контакти та локація</h2>
+            <p class="section-sub">Запишіться на зручну годину за телефоном або онлайн</p>
+
+            <div class="contacts-grid">
+                <div class="card contacts-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Адреса</span>
+                        <strong>м. Кодима, Одеська обл.</strong>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Графік роботи</span>
+                        <strong>Щодня: 08:00–20:00 (у сезон — до останнього клієнта)</strong>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Телефон</span>
+                        <a href="tel:+380671871607" class="contact-phone">+380 67 187 16 07</a>
+                    </div>
+
+                    <div class="contact-buttons">
+                        <button type="button" class="btn btn-primary" data-open-modal>📝 Записатися онлайн</button>
+                        <a href="tel:+380671871607" class="btn btn-outline">📞 Подзвонити</a>
+                        <a href="https://t.me/NazarGervasiy" target="_blank" class="btn btn-outline">✈️ Telegram</a>
+                        <a href="viber://chat?number=%2B380671871607" class="btn btn-outline">💬 Viber</a>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+                    <iframe
+                        src="https://maps.google.com/maps?q=Kodyma&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        title="Карта KolesoPro м. Кодима">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>© 2026 <strong>KolesoPro</strong> • Шиномонтаж м. Кодима</span>
+            <span>Швидко • Без черг • З гарантією</span>
+        </div>
+    </footer>
+
+    <!-- Модальне вікно -->
+    <div class="modal-overlay" id="bookingModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="closeModalBtn" aria-label="Закрити">✕</button>
+            <h3>Запис на шиномонтаж</h3>
+            <p class="modal-sub">Залиште номер — підтвердимо зручний для вас час</p>
+
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="clientName">Ваше ім'я</label>
+                    <input type="text" id="clientName" placeholder="Наприклад, Андрій" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientPhone">Номер телефону</label>
+                    <input type="tel" id="clientPhone" placeholder="+380 ..." required>
+                </div>
+                <div class="form-group">
+                    <label for="clientCar">Послуга / діаметр коліс</label>
+                    <input type="text" id="clientCar" placeholder="Наприклад: Кросовер R17, перевзувка">
+                </div>
+                <button type="submit" class="btn btn-primary">Підтвердити запис</button>
+                <div class="form-success" id="formSuccess">
+                    ✅ Дякуємо! Заявку відправлено майстру в Telegram.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
